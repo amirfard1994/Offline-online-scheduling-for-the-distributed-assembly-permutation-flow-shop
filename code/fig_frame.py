@@ -1,0 +1,18 @@
+from figstyle import *
+from matplotlib.patches import FancyBboxPatch
+fig,ax=plt.subplots(figsize=(7.1,2.75)); ax.set_xlim(0,100); ax.set_ylim(0,39); ax.axis('off')
+def box(x,y,w,h,t,fc='#ffffff',ec='#444444',fs=7,b=False,ls='-'): ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0,rounding_size=0.9',fc=fc,ec=ec,lw=.8,ls=ls)); ax.text(x+w/2,y+h/2,t,ha='center',va='center',fontsize=fs,fontweight='bold' if b else 'normal',linespacing=1.25)
+def arr(a,b,c='#444444',ls='-',cs='arc3'): ax.annotate('',xy=b,xytext=a,arrowprops=dict(arrowstyle='-|>',lw=.9,color=c,ls=ls,connectionstyle=cs,shrinkA=0,shrinkB=0))
+ax.add_patch(FancyBboxPatch((0.5,1),29.5,37,boxstyle='round,pad=0,rounding_size=1',fc='#EEF4FA',ec='#0072B2',lw=.8)); ax.add_patch(FancyBboxPatch((36,1),63.5,37,boxstyle='round,pad=0,rounding_size=1',fc='#FDF5E8',ec='#B87500',lw=.8))
+ax.text(15.2,35.4,'Offline stage (before production)',ha='center',va='center',fontsize=8,fontweight='bold'); ax.text(67.7,35.4,'Online stage (at each event time $\\tau$)',ha='center',va='center',fontsize=8,fontweight='bold')
+box(2.5,26.5,25.5,6.5,'Products, components, factories,\nmodes, limits $\\psi,\\phi,\\varrho$'); box(2.5,18.5,25.5,6,'RL-ALNS, long time limit\n$\\min C_{\\max}$',fc='#CFE2F3')
+box(12.5,11,15.5,5.2,'Q-table'); box(2.5,3.6,25.5,5.2,'Baseline schedule'); arr((15.2,26.5),(15.2,24.5)); arr((20.2,18.5),(20.2,16.2)); arr((7,18.5),(7,8.8))
+box(38,25.5,17.5,7,'Event: breakdown,\ndelay or new order'); box(59.5,25.5,17.5,7,'Update frozen and\nfree decisions'); box(81,25.5,16.5,7,'Right-shift\nschedule')
+arr((55.5,29),(59.5,29)); arr((77,29),(81,29))
+box(81,14.5,16.5,7,'Policy: trigger\nrescheduling?',ec='#B87500'); arr((89.2,25.5),(89.2,21.5))
+box(58,14.5,19,7,'RL-ALNS, short limit\n$\\min Z^{\\tau}$',fc='#CFE2F3'); arr((81,18),(77,18)); ax.text(79,19.1,'yes',ha='center',fontsize=7)
+box(59.5,3,17.5,7.5,'Current plan'); arr((68.2,14.5),(68.2,10.5)); arr((89.2,14.5),(77,6.7),cs='angle,angleA=-90,angleB=0,rad=2'); ax.text(90,11.6,'no',fontsize=7)
+box(38,3,17.5,7.5,'Shop floor, shipments,\nassembly'); arr((59.5,6.7),(55.5,6.7)); arr((46.7,10.5),(46.7,25.5)); ax.text(47.5,20.8,'real-time\nstate',fontsize=7,va='center')
+arr((28,13.6),(58,16.4),c='#0072B2'); ax.text(33.2,15.9,'Q-values',fontsize=6.6,color='#005a8c',ha='center',va='center')
+arr((28,6.2),(38,6.2),c='#0072B2'); ax.text(33.2,7.4,'plan',fontsize=6.6,color='#005a8c',ha='center')
+fig.savefig(FIG+'framework.pdf',bbox_inches='tight',pad_inches=.02); fig.savefig('/tmp/fr.png',dpi=200,bbox_inches='tight')
